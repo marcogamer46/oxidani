@@ -1,0 +1,6 @@
+{
+  "name": "Oxidani",
+  "description": "Authentic Gruvbox terminal-inspired desktop anime streaming frontend built for Tauri.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
