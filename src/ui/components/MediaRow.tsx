@@ -35,7 +35,7 @@ export function MediaRow({
   const scrollByAmount = (direction: -1 | 1) => {
     const el = scrollerRef.current;
     if (!el) return;
-    el.scrollBy({left: direction * 540, behavior: 'smooth'});
+    el.scrollBy({left: direction * 576, behavior: 'smooth'});
   };
 
   return (
@@ -77,35 +77,32 @@ export function MediaRow({
       ) : !items || items.length === 0 ? (
         <TerminalEmpty label={emptyLabel} />
       ) : (
-        <div className="relative">
-          <div
-            ref={scrollerRef}
-            className="flex gap-4 overflow-x-auto pb-2 scroll-smooth"
-          >
-            {items.map((anime, idx) => {
-              const isSelected = isActiveRow && idx === selectedColIndex;
-              return (
-                <div key={anime.id} className="w-44 shrink-0">
-                  <AnimeCard
-                    anime={anime}
-                    selected={isSelected}
-                    onSelect={onSelect}
-                    showProgress={showProgress}
-                    cardRef={(el) => {
-                      cardRefs.current[idx] = el;
-                      if (el && isSelected) {
-                        el.scrollIntoView({
-                          block: 'nearest',
-                          inline: 'nearest',
-                          behavior: 'smooth',
-                        });
-                      }
-                    }}
-                  />
-                </div>
-              );
-            })}
-          </div>
+        <div
+          ref={scrollerRef}
+          className="flex items-start gap-4 overflow-x-auto pb-2 scroll-smooth"
+        >
+          {items.map((anime, idx) => {
+            const isSelected = isActiveRow && idx === selectedColIndex;
+            return (
+              <AnimeCard
+                key={anime.id}
+                anime={anime}
+                selected={isSelected}
+                onSelect={onSelect}
+                showProgress={showProgress}
+                cardRef={(el) => {
+                  cardRefs.current[idx] = el;
+                  if (el && isSelected) {
+                    el.scrollIntoView({
+                      block: 'nearest',
+                      inline: 'nearest',
+                      behavior: 'smooth',
+                    });
+                  }
+                }}
+              />
+            );
+          })}
         </div>
       )}
     </section>

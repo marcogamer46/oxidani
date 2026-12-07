@@ -216,7 +216,7 @@ export function SearchPage({
             onAction={resetFilters}
           />
         ) : (
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
+          <div className="grid grid-cols-[repeat(auto-fill,176px)] items-start gap-4">
             {results.data.map((anime, idx) => (
               <AnimeCard
                 key={anime.id}

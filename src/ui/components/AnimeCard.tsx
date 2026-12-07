@@ -25,14 +25,14 @@ export function AnimeCard({
       ref={cardRef}
       type="button"
       onClick={() => onSelect(anime)}
-      className={`group text-left bg-gb-bg1 rounded-[3px] p-2 flex flex-col gap-2 transition-colors cursor-pointer focus:outline-none ${
+      className={`group w-[176px] shrink-0 text-left bg-gb-bg1 rounded-[3px] overflow-hidden flex flex-col transition-colors cursor-pointer focus:outline-none ${
         selected
-          ? 'border-2 border-gb-yellow bg-gb-bg2'
-          : 'border border-gb-bg2 hover:border-gb-bg4 hover:bg-gb-bg2'
+          ? 'ring-2 ring-inset ring-gb-yellow bg-gb-bg2'
+          : 'ring-1 ring-inset ring-gb-bg2 hover:ring-gb-yellow hover:bg-gb-bg2'
       }`}
     >
-      {/* Poster Container */}
-      <div className="relative aspect-[3/4] w-full overflow-hidden rounded-[2px] bg-gb-bg0 border border-gb-bg2">
+      {/* Fixed 176px x 256px (aspect-[2/3]) Poster Container */}
+      <div className="relative w-[176px] h-[256px] aspect-[2/3] shrink-0 overflow-hidden bg-gb-bg0 border-b border-gb-bg2">
         {!imgFailed ? (
           <img
             src={anime.coverUrl}
@@ -53,14 +53,14 @@ export function AnimeCard({
           className="absolute inset-0 pointer-events-none gruvbox-tint-overlay"
         />
 
-        {/* Airing / New badge in green */}
+        {/* AIRING badge inside poster container */}
         {anime.status === 'AIRING' && (
-          <div className="absolute top-1.5 left-1.5 px-1.5 py-0.5 bg-gb-bg0-h/95 border border-gb-green text-gb-green text-xs font-semibold rounded-[2px]">
+          <div className="absolute top-2 left-2 px-1.5 py-0.5 bg-gb-bg0-h/95 border border-gb-green text-gb-green text-xs font-semibold rounded-[2px]">
             AIRING
           </div>
         )}
 
-        {/* Corner telemetry strip (12px minimum) */}
+        {/* Bottom score & episode strip inside poster container */}
         <div className="absolute bottom-0 inset-x-0 bg-gb-bg0-h/95 px-2 py-1 flex items-center justify-between text-xs border-t border-gb-bg2">
           <span className="flex items-center gap-1 text-gb-orange font-semibold">
             <Icon name="star" size="inline" />
@@ -74,26 +74,29 @@ export function AnimeCard({
         </div>
       </div>
 
-      {/* Title & Metadata */}
-      <div className="space-y-1 px-0.5">
+      {/* Fixed-height Title & Tags Block */}
+      <div className="w-full p-2.5 flex flex-col gap-1.5">
         <h3
-          className={`text-xs font-semibold leading-snug line-clamp-1 ${
+          className={`text-xs font-semibold leading-5 h-5 truncate ${
             selected ? 'text-gb-yellow' : 'text-gb-fg0 group-hover:text-gb-yellow'
           }`}
         >
           {anime.title}
         </h3>
 
-        <div className="flex items-center gap-1.5 text-xs truncate">
-          {anime.genres.slice(0, 2).map((genre) => (
-            <span key={genre} className={getGenreAccentClass(genre)}>
+        <div className="text-xs leading-4 h-4 truncate whitespace-nowrap overflow-hidden">
+          {anime.genres.slice(0, 2).map((genre, i) => (
+            <span
+              key={genre}
+              className={`${getGenreAccentClass(genre)} ${i > 0 ? 'ml-1.5' : ''}`}
+            >
               [{genre}]
             </span>
           ))}
         </div>
 
         {showProgress && anime.progressEpisode !== undefined && (
-          <div className="pt-1 border-t border-dotted border-gb-bg3 flex items-center justify-between text-xs">
+          <div className="pt-1.5 border-t border-dotted border-gb-bg3 flex items-center justify-between text-xs leading-4">
             <span className="text-gb-blue font-medium">
               ep {padEpisode(anime.progressEpisode)}
             </span>

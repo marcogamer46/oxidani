@@ -10,15 +10,17 @@ export function SkeletonRow({count = 6}: SkeletonCardRowProps) {
       <div className="flex items-center gap-3 text-xs text-gb-fg4">
         <span className="cursor-blink text-gb-yellow font-bold">loading...</span>
       </div>
-      <div className="flex gap-4 overflow-hidden">
+      <div className="flex items-start gap-4 overflow-hidden">
         {Array.from({length: count}, (_, i) => (
           <div
             key={i}
-            className="w-44 shrink-0 bg-gb-bg1 border border-gb-bg2 rounded-[3px] p-2 space-y-2.5 skeleton-dim"
+            className="w-[176px] shrink-0 bg-gb-bg1 border border-gb-bg2 rounded-[3px] overflow-hidden skeleton-dim"
           >
-            <div className="aspect-[3/4] w-full bg-gb-bg2 rounded-[2px]" />
-            <div className="h-3.5 w-5/6 bg-gb-bg2 rounded-[2px]" />
-            <div className="h-3 w-1/2 bg-gb-bg2 rounded-[2px]" />
+            <div className="w-[176px] h-[256px] bg-gb-bg2" />
+            <div className="p-2.5 space-y-1.5">
+              <div className="h-5 w-5/6 bg-gb-bg2 rounded-[2px]" />
+              <div className="h-4 w-1/2 bg-gb-bg2 rounded-[2px]" />
+            </div>
           </div>
         ))}
       </div>
@@ -32,15 +34,17 @@ export function SkeletonGrid({count = 10}: {count?: number}) {
       <div className="text-xs text-gb-fg4">
         <span className="cursor-blink text-gb-yellow font-bold">loading...</span>
       </div>
-      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
+      <div className="grid grid-cols-[repeat(auto-fill,176px)] gap-4">
         {Array.from({length: count}, (_, i) => (
           <div
             key={i}
-            className="bg-gb-bg1 border border-gb-bg2 rounded-[3px] p-2 space-y-2.5 skeleton-dim"
+            className="w-[176px] shrink-0 bg-gb-bg1 border border-gb-bg2 rounded-[3px] overflow-hidden skeleton-dim"
           >
-            <div className="aspect-[3/4] w-full bg-gb-bg2 rounded-[2px]" />
-            <div className="h-3.5 w-4/5 bg-gb-bg2 rounded-[2px]" />
-            <div className="h-3 w-1/2 bg-gb-bg2 rounded-[2px]" />
+            <div className="w-[176px] h-[256px] bg-gb-bg2" />
+            <div className="p-2.5 space-y-1.5">
+              <div className="h-5 w-4/5 bg-gb-bg2 rounded-[2px]" />
+              <div className="h-4 w-1/2 bg-gb-bg2 rounded-[2px]" />
+            </div>
           </div>
         ))}
       </div>
