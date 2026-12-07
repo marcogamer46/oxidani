@@ -1,5 +1,6 @@
 import {useClock} from '../hooks/useClock';
 import {ToastMessage, VimMode} from '../types';
+import {Icon} from './Icon';
 
 interface StatuslineProps {
   mode: VimMode;
@@ -51,7 +52,7 @@ export function Statusline({
           type="button"
           onClick={onDismissToast}
           title="Click to dismiss"
-          className={`px-3 h-full flex items-center gap-2 text-xs truncate max-w-md cursor-pointer border-x border-gb-bg2 ${
+          className={`group px-3 h-full flex items-center gap-2 text-xs truncate max-w-md cursor-pointer border-x border-gb-bg2 ${
             toast.kind === 'error'
               ? 'bg-gb-red-faded/20 text-gb-red'
               : toast.kind === 'success'
@@ -59,30 +60,33 @@ export function Statusline({
                 : 'bg-gb-bg1 text-gb-fg1'
           }`}
         >
-          <span className="font-bold shrink-0">
-            {toast.kind === 'error' ? 'ERR' : toast.kind === 'success' ? 'OK' : 'MSG'}
-          </span>
+          <Icon
+            name={toast.kind === 'error' ? 'error' : toast.kind === 'success' ? 'check' : 'command'}
+            size="inline"
+          />
           <span className="truncate">{toast.text}</span>
         </button>
       )}
 
       {/* Right: Keybind hints, clock, version */}
       <div className="flex items-center h-full shrink-0">
-        <div className="hidden lg:flex items-center gap-3 px-3 text-[11px] text-gb-fg4 border-r border-gb-bg2 h-full">
+        <div className="hidden lg:flex items-center gap-3 px-3 text-xs text-gb-fg4 border-r border-gb-bg2 h-full">
           <span>j/k/h/l:move</span>
           <button
             type="button"
             onClick={onOpenCommand}
-            className="hover:text-gb-yellow cursor-pointer"
+            className="group flex items-center gap-1 hover:text-gb-aqua cursor-pointer"
           >
-            ::cmd
+            <Icon name="command" size="inline" />
+            <span>:cmd</span>
           </button>
           <button
             type="button"
             onClick={onOpenHelp}
-            className="hover:text-gb-aqua cursor-pointer"
+            className="group flex items-center gap-1 hover:text-gb-fg0 cursor-pointer"
           >
-            ?:help
+            <Icon name="keybinds" size="inline" />
+            <span>?:help</span>
           </button>
         </div>
         <span className="px-3 text-gb-fg3 border-r border-gb-bg2 h-full flex items-center">

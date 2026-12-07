@@ -1,5 +1,7 @@
 import {useEffect, useState} from 'react';
 import {getDetails, getEpisodes, getSettings, toggleEpisodeWatched} from '../api';
+import {Dropdown, DropdownOption} from '../components/Dropdown';
+import {Icon} from '../components/Icon';
 import {SkeletonHero, TerminalEmpty, TerminalError} from '../components/Skeletons';
 import {useAsyncData} from '../hooks/useAsyncData';
 import {AudioMode, EpisodeItem, VideoQuality} from '../types';
@@ -13,6 +15,13 @@ interface DetailsPageProps {
   onEpisodeCountChange: (count: number) => void;
   onRegisterEnterAction: (fn: () => void) => void;
 }
+
+const QUALITY_OPTIONS: DropdownOption<VideoQuality>[] = [
+  {value: '1080p', label: '1080p'},
+  {value: '720p', label: '720p'},
+  {value: '480p', label: '480p'},
+  {value: 'auto', label: 'auto'},
+];
 
 export function DetailsPage({
   animeId,
@@ -85,9 +94,10 @@ export function DetailsPage({
         <button
           type="button"
           onClick={onBack}
-          className="px-3 py-1.5 text-xs bg-gb-bg0 border border-gb-bg2 text-gb-fg2 hover:border-gb-yellow hover:text-gb-yellow rounded-[2px] cursor-pointer"
+          className="group flex items-center gap-1.5 px-3 py-1.5 text-xs bg-gb-bg0 border border-gb-bg2 text-gb-fg2 hover:border-gb-orange hover:text-gb-orange rounded-[2px] cursor-pointer"
         >
-          [ ← Back ]
+          <Icon name="back" size="inline" />
+          <span>Back</span>
         </button>
         <TerminalError
           message={details.error ?? 'Anime not found.'}
@@ -103,8 +113,8 @@ export function DetailsPage({
 
   return (
     <div className="pb-12">
-      {/* Banner Header */}
-      <div className="relative h-64 w-full border-b border-gb-bg2 overflow-hidden bg-gb-bg0-h group">
+      {/* Banner Header (Orange details page accent rule) */}
+      <div className="relative h-64 w-full border-b border-gb-orange/50 overflow-hidden bg-gb-bg0-h group">
         <img
           src={anime.bannerUrl}
           alt={anime.title}
@@ -131,9 +141,10 @@ export function DetailsPage({
           <button
             type="button"
             onClick={onBack}
-            className="px-3 py-1.5 text-xs bg-gb-bg0/90 border border-gb-bg3 text-gb-fg1 hover:border-gb-yellow hover:text-gb-yellow rounded-[2px] cursor-pointer"
+            className="group flex items-center gap-1.5 px-3 py-1.5 text-xs bg-gb-bg0/95 border border-gb-bg3 text-gb-fg1 hover:border-gb-orange hover:text-gb-orange rounded-[2px] cursor-pointer"
           >
-            [ ← Back (Esc) ]
+            <Icon name="back" size="inline" />
+            <span>Back (Esc)</span>
           </button>
         </div>
       </div>
@@ -184,7 +195,10 @@ export function DetailsPage({
               </div>
               <div className="flex items-center gap-2">
                 <span className="text-gb-gray shrink-0">score:</span>
-                <span className="text-gb-orange font-bold">★ {anime.score.toFixed(1)}</span>
+                <span className="flex items-center gap-1 text-gb-orange font-bold">
+                  <Icon name="star" size="inline" />
+                  <span>{anime.score.toFixed(1)}</span>
+                </span>
               </div>
               <div className="flex items-center gap-2">
                 <span className="text-gb-gray shrink-0">season:</span>
@@ -223,73 +237,62 @@ export function DetailsPage({
               <button
                 type="button"
                 onClick={() => onPlay(anime.id, nextUnwatched, quality, mode)}
-                className="px-5 py-2.5 text-xs font-bold bg-gb-yellow text-gb-bg0 hover:bg-gb-fg0 rounded-[2px] cursor-pointer whitespace-nowrap"
+                className="group flex items-center gap-2 px-5 py-2 text-xs font-bold bg-gb-yellow text-gb-bg0 hover:bg-gb-fg0 rounded-[2px] cursor-pointer whitespace-nowrap"
               >
-                ▶ Play Ep {padEpisode(nextUnwatched)}
+                <Icon name="play" size="nav" inverted />
+                <span>Play Ep {padEpisode(nextUnwatched)}</span>
               </button>
 
-              {/* Sub / Dub segmented toggle */}
-              <div className="flex items-center bg-gb-bg0 border border-gb-bg2 rounded-[2px] p-0.5">
+              {/* Sub / Dub segmented toggle (Blue / Purple) */}
+              <div className="flex items-center bg-gb-bg1 border border-gb-bg2 rounded-[2px] p-0.5">
                 <button
                   type="button"
                   onClick={() => setMode('sub')}
-                  className={`px-3 py-1.5 text-xs rounded-[2px] cursor-pointer ${
+                  className={`group flex items-center gap-1.5 px-3 py-1.5 text-xs rounded-[2px] cursor-pointer ${
                     mode === 'sub'
-                      ? 'bg-gb-yellow text-gb-bg0 font-semibold'
+                      ? 'bg-gb-blue text-gb-bg0 font-bold'
                       : 'text-gb-fg3 hover:text-gb-fg0'
                   }`}
                 >
-                  Sub
+                  <Icon name="sub" size="inline" inverted={mode === 'sub'} />
+                  <span>Sub</span>
                 </button>
                 <button
                   type="button"
                   disabled={!anime.hasDub}
                   title={anime.hasDub ? 'English Dub available' : 'Dub not available'}
                   onClick={() => setMode('dub')}
-                  className={`px-3 py-1.5 text-xs rounded-[2px] cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed ${
+                  className={`group flex items-center gap-1.5 px-3 py-1.5 text-xs rounded-[2px] cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed ${
                     mode === 'dub'
-                      ? 'bg-gb-yellow text-gb-bg0 font-semibold'
+                      ? 'bg-gb-purple text-gb-bg0 font-bold'
                       : 'text-gb-fg3 hover:text-gb-fg0'
                   }`}
                 >
-                  Dub
+                  <Icon name="dub" size="inline" inverted={mode === 'dub'} />
+                  <span>Dub</span>
                 </button>
               </div>
 
-              {/* Quality selector */}
-              <label className="flex items-center gap-2 bg-gb-bg0 border border-gb-bg2 px-3 py-1.5 rounded-[2px] text-xs">
-                <span className="text-gb-gray">quality:</span>
-                <select
-                  value={quality}
-                  onChange={(e) => setQuality(e.target.value as VideoQuality)}
-                  className="bg-transparent text-gb-fg0 focus:outline-none cursor-pointer"
-                >
-                  <option value="1080p" className="bg-gb-bg0">
-                    1080p
-                  </option>
-                  <option value="720p" className="bg-gb-bg0">
-                    720p
-                  </option>
-                  <option value="480p" className="bg-gb-bg0">
-                    480p
-                  </option>
-                  <option value="auto" className="bg-gb-bg0">
-                    auto
-                  </option>
-                </select>
-              </label>
+              {/* Custom Quality dropdown */}
+              <Dropdown
+                label="quality:"
+                iconName="quality"
+                value={quality}
+                options={QUALITY_OPTIONS}
+                onChange={(val) => setQuality(val)}
+              />
             </div>
           </div>
         </div>
 
         {/* Episodes Panel */}
         <section className="space-y-3">
-          <div className="flex items-center justify-between">
-            <h2 className="text-sm font-semibold text-gb-fg0">
+          <div className="flex items-center justify-between border-b border-gb-aqua/40 pb-1.5">
+            <h2 className="text-sm font-semibold text-gb-aqua">
               ── Episodes ({episodes.length}) ──
             </h2>
-            <span className="text-xs text-gb-gray">
-              j/k:select · Enter:play · click [ ] to mark watched
+            <span className="text-xs text-gb-fg4">
+              j/k:select · Enter:play · click marker to toggle watched
             </span>
           </div>
 
@@ -336,13 +339,13 @@ export function DetailsPage({
                         aria-label={`Mark episode ${ep.number} ${
                           ep.watched ? 'unwatched' : 'watched'
                         }`}
-                        className={`font-bold cursor-pointer shrink-0 ${
+                        className={`w-5 h-5 flex items-center justify-center border rounded-[2px] cursor-pointer shrink-0 ${
                           ep.watched
-                            ? 'text-gb-green'
-                            : 'text-gb-gray hover:text-gb-fg1'
+                            ? 'border-gb-green bg-gb-green/15 text-gb-green'
+                            : 'border-gb-bg3 bg-gb-bg1 text-gb-gray hover:border-gb-fg4'
                         }`}
                       >
-                        {ep.watched ? '[x]' : '[ ]'}
+                        {ep.watched && <Icon name="check" size="inline" />}
                       </button>
 
                       <button
@@ -370,10 +373,11 @@ export function DetailsPage({
                       <span>{ep.durationMinutes}m</span>
                       <button
                         type="button"
+                        aria-label={`Play episode ${ep.number}`}
                         onClick={() => onPlay(anime.id, ep.number, quality, mode)}
-                        className="px-2.5 py-1 bg-gb-bg1 border border-gb-bg3 text-gb-fg1 hover:border-gb-yellow hover:text-gb-yellow rounded-[2px] cursor-pointer"
+                        className="group px-2.5 py-1 bg-gb-bg1 border border-gb-bg3 hover:border-gb-yellow rounded-[2px] cursor-pointer flex items-center"
                       >
-                        ▶
+                        <Icon name="play" size="inline" />
                       </button>
                     </div>
                   </div>

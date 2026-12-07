@@ -1,5 +1,6 @@
 import {useEffect} from 'react';
 import {getHistory} from '../api';
+import {Icon} from '../components/Icon';
 import {SkeletonGrid, TerminalEmpty, TerminalError} from '../components/Skeletons';
 import {useAsyncData} from '../hooks/useAsyncData';
 import {AudioMode, HistoryEntry, VideoQuality} from '../types';
@@ -39,10 +40,11 @@ export function HistoryPage({
 
   return (
     <div className="px-8 py-6 space-y-6 pb-10">
-      <div className="flex items-center justify-between border-b border-gb-bg2 pb-4">
-        <h1 className="text-sm font-semibold text-gb-fg0">── Watch History ──</h1>
+      {/* Blue history page accent rule */}
+      <div className="flex items-center justify-between border-b border-gb-blue/60 pb-3">
+        <h1 className="text-sm font-semibold text-gb-blue">── Watch History ──</h1>
         {history.data && !history.loading && (
-          <span className="text-xs text-gb-gray">{history.data.length} recent</span>
+          <span className="text-xs text-gb-fg4">{history.data.length} recent</span>
         )}
       </div>
 
@@ -104,27 +106,27 @@ export function HistoryPage({
                       >
                         {entry.title}
                       </button>
-                      <span className="text-[11px] text-gb-gray shrink-0">
+                      <span className="text-xs text-gb-fg4 shrink-0">
                         {formatRelativeTime(entry.watchedAt)}
                       </span>
                     </div>
 
                     <div className="flex items-center gap-2 text-xs">
-                      <span className="text-gb-aqua font-semibold">
+                      <span className="text-gb-blue font-semibold">
                         resume ep {padEpisode(entry.episode)}
                       </span>
                       <span className="text-gb-bg4">/</span>
                       <span className="text-gb-fg4">{entry.episodesTotal}</span>
-                      <span className="text-gb-gray ml-auto">
+                      <span className="text-gb-fg4 ml-auto">
                         [{entry.mode}/{entry.quality}]
                       </span>
                     </div>
 
                     <div className="flex items-center justify-between text-xs pt-0.5">
-                      <span className="text-gb-yellow tracking-tight">
+                      <span className="text-gb-green tracking-tight">
                         {renderBlockProgress(entry.progressPercent, 8)}
                       </span>
-                      <span className="text-[11px] text-gb-fg4">
+                      <span className="text-xs text-gb-fg4">
                         {entry.progressPercent}%
                       </span>
                     </div>
@@ -136,14 +138,15 @@ export function HistoryPage({
                       onClick={() =>
                         onResume(entry.animeId, entry.episode, entry.quality, entry.mode)
                       }
-                      className="px-3 py-1.5 text-xs font-bold bg-gb-yellow text-gb-bg0 hover:bg-gb-fg0 rounded-[2px] cursor-pointer whitespace-nowrap"
+                      className="group/btn flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold bg-gb-yellow text-gb-bg0 hover:bg-gb-fg0 rounded-[2px] cursor-pointer whitespace-nowrap"
                     >
-                      ▶ resume ep {entry.episode}
+                      <Icon name="play" size="inline" inverted />
+                      <span>resume ep {entry.episode}</span>
                     </button>
                     <button
                       type="button"
                       onClick={() => onOpenDetails(entry.animeId)}
-                      className="px-3 py-1.5 text-xs bg-gb-bg0 border border-gb-bg3 text-gb-fg2 hover:border-gb-yellow hover:text-gb-yellow rounded-[2px] cursor-pointer whitespace-nowrap"
+                      className="px-3 py-1.5 text-xs bg-gb-bg0 border border-gb-aqua/50 text-gb-aqua hover:border-gb-aqua hover:bg-gb-bg2 rounded-[2px] cursor-pointer whitespace-nowrap"
                     >
                       [ Details ]
                     </button>

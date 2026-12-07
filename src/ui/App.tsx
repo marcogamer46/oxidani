@@ -5,6 +5,7 @@ import {HelpOverlay} from './components/HelpOverlay';
 import {PlaybackOverlay} from './components/PlaybackOverlay';
 import {Sidebar} from './components/Sidebar';
 import {Statusline} from './components/Statusline';
+import {TopBar} from './components/TopBar';
 import {useVimNavigation} from './hooks/useVimNavigation';
 import {DetailsPage} from './pages/DetailsPage';
 import {HistoryPage} from './pages/HistoryPage';
@@ -35,7 +36,6 @@ export default function App() {
   const [playSession, setPlaySession] = useState<PlayResult | null>(null);
   const [toast, setToast] = useState<ToastMessage | null>(null);
 
-  // Vim cursor coordinates per page
   const [homeRow, setHomeRow] = useState(0);
   const [homeCol, setHomeCol] = useState(0);
   const [homeRowCounts, setHomeRowCounts] = useState<number[]>([10, 10, 10, 5]);
@@ -272,7 +272,7 @@ export default function App() {
           setHelpOpen(false);
           setHistoryStack([]);
           setPage('home');
-          notify('E37? Just kidding — returned to ~/oxidani/home.', 'info');
+          notify('Returned to ~/oxidani/home.', 'info');
         },
       },
     ],
@@ -294,7 +294,7 @@ export default function App() {
 
   return (
     <div className="h-screen w-screen overflow-hidden bg-gb-bg0-h text-gb-fg1 flex flex-col">
-      {/* Main Tmux Workspace: Sidebar + Content Viewport */}
+      {/* Main Tmux Workspace: Sidebar + TopBar & Content Viewport */}
       <div className="flex-1 min-h-0 flex">
         <Sidebar
           activePage={page}
@@ -305,54 +305,65 @@ export default function App() {
           onOpenCommand={() => setCommandOpen(true)}
         />
 
-        <main ref={mainRef} className="flex-1 min-w-0 overflow-y-auto bg-gb-bg0-h">
-          {page === 'home' && (
-            <HomePage
-              onOpenDetails={openDetails}
-              onQuickPlay={(id, ep) => void handlePlay(id, ep)}
-              vimRow={homeRow}
-              vimCol={homeCol}
-              onRowCountsChange={setHomeRowCounts}
-              onRegisterEnterAction={registerEnterAction}
-              rerollSignal={rerollSignal}
-            />
-          )}
+        <div className="flex-1 min-w-0 flex flex-col">
+          <TopBar
+            page={page}
+            animeId={selectedAnimeId}
+            onBack={handleEscape}
+            onOpenSearch={handleOpenSearch}
+            onOpenCommand={() => setCommandOpen(true)}
+            onOpenHelp={() => setHelpOpen(true)}
+          />
 
-          {page === 'search' && (
-            <SearchPage
-              onOpenDetails={openDetails}
-              focusSearchTick={focusSearchTick}
-              onSearchFocusChange={setSearchFocused}
-              selectedIndex={searchIndex}
-              onItemCountChange={setSearchCount}
-              onRegisterEnterAction={registerEnterAction}
-            />
-          )}
+          <main ref={mainRef} className="flex-1 min-h-0 overflow-y-auto bg-gb-bg0-h">
+            {page === 'home' && (
+              <HomePage
+                onOpenDetails={openDetails}
+                onQuickPlay={(id, ep) => void handlePlay(id, ep)}
+                vimRow={homeRow}
+                vimCol={homeCol}
+                onRowCountsChange={setHomeRowCounts}
+                onRegisterEnterAction={registerEnterAction}
+                rerollSignal={rerollSignal}
+              />
+            )}
 
-          {page === 'details' && (
-            <DetailsPage
-              animeId={selectedAnimeId}
-              onBack={handleEscape}
-              onPlay={(id, ep, q, m) => void handlePlay(id, ep, q, m)}
-              selectedEpisodeIdx={detailsEpIdx}
-              onEpisodeCountChange={setDetailsEpCount}
-              onRegisterEnterAction={registerEnterAction}
-            />
-          )}
+            {page === 'search' && (
+              <SearchPage
+                onOpenDetails={openDetails}
+                focusSearchTick={focusSearchTick}
+                onSearchFocusChange={setSearchFocused}
+                selectedIndex={searchIndex}
+                onItemCountChange={setSearchCount}
+                onRegisterEnterAction={registerEnterAction}
+              />
+            )}
 
-          {page === 'history' && (
-            <HistoryPage
-              onOpenDetails={openDetails}
-              onResume={(id, ep, q, m) => void handlePlay(id, ep, q, m)}
-              onBrowseHome={() => navigateTo('home')}
-              selectedIndex={historyIndex}
-              onItemCountChange={setHistoryCount}
-              onRegisterEnterAction={registerEnterAction}
-            />
-          )}
+            {page === 'details' && (
+              <DetailsPage
+                animeId={selectedAnimeId}
+                onBack={handleEscape}
+                onPlay={(id, ep, q, m) => void handlePlay(id, ep, q, m)}
+                selectedEpisodeIdx={detailsEpIdx}
+                onEpisodeCountChange={setDetailsEpCount}
+                onRegisterEnterAction={registerEnterAction}
+              />
+            )}
 
-          {page === 'settings' && <SettingsPage onNotify={notify} />}
-        </main>
+            {page === 'history' && (
+              <HistoryPage
+                onOpenDetails={openDetails}
+                onResume={(id, ep, q, m) => void handlePlay(id, ep, q, m)}
+                onBrowseHome={() => navigateTo('home')}
+                selectedIndex={historyIndex}
+                onItemCountChange={setHistoryCount}
+                onRegisterEnterAction={registerEnterAction}
+              />
+            )}
+
+            {page === 'settings' && <SettingsPage onNotify={notify} />}
+          </main>
+        </div>
       </div>
 
       {/* Bottom Vim / Tmux Powerline Statusline */}

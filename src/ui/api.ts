@@ -18,7 +18,6 @@ const WATCHED_KEY = 'oxidani_watched_v1';
 const FEATURED_ART: Record<string, {cover?: string; banner?: string}> = {
   'iron-horizon': {
     banner: '/src/assets/images/hero_mecha_dusk_1796603111444.jpg',
-    cover: '/src/assets/images/poster_orbital_drifter_1796603112548.jpg',
   },
   'monorail-nocturne': {
     banner: '/src/assets/images/hero_cyber_rain_1796603111342.jpg',
@@ -31,11 +30,9 @@ const FEATURED_ART: Record<string, {cover?: string; banner?: string}> = {
   },
   'solaris-salvage-corps': {
     cover: '/src/assets/images/poster_orbital_drifter_1796603112548.jpg',
-    banner: '/src/assets/images/hero_mecha_dusk_1796603111444.jpg',
   },
   'moss-lantern-tales': {
     cover: '/src/assets/images/poster_shrine_spirit_1796603113449.jpg',
-    banner: '/src/assets/images/hero_cyber_rain_1796603111342.jpg',
   },
 };
 

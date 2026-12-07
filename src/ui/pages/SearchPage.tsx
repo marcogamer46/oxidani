@@ -1,9 +1,11 @@
-import {useEffect, useRef, useState} from 'react';
+import {useEffect, useMemo, useRef, useState} from 'react';
 import {AVAILABLE_GENRES, AVAILABLE_YEARS, searchAnime} from '../api';
 import {AnimeCard} from '../components/AnimeCard';
+import {Dropdown, DropdownOption} from '../components/Dropdown';
+import {Icon} from '../components/Icon';
 import {SkeletonGrid, TerminalEmpty, TerminalError} from '../components/Skeletons';
 import {useAsyncData} from '../hooks/useAsyncData';
-import {AnimeStatus, AnimeSummary, SearchFilters} from '../types';
+import {AnimeStatus, AnimeSummary} from '../types';
 
 interface SearchPageProps {
   onOpenDetails: (id: string) => void;
@@ -31,7 +33,6 @@ export function SearchPage({
 
   const inputRef = useRef<HTMLInputElement | null>(null);
 
-  // Debounce search query
   useEffect(() => {
     const id = setTimeout(() => {
       setDebouncedQuery(rawQuery);
@@ -39,18 +40,11 @@ export function SearchPage({
     return () => clearTimeout(id);
   }, [rawQuery]);
 
-  // Focus input when "/" is pressed or page navigated via "/"
   useEffect(() => {
     if (focusSearchTick > 0) {
       inputRef.current?.focus();
     }
   }, [focusSearchTick]);
-
-  const filters: SearchFilters = {
-    genre,
-    year,
-    status,
-  };
 
   const results = useAsyncData<AnimeSummary[]>(
     () => searchAnime(debouncedQuery, {genre, year, status}),
@@ -70,6 +64,23 @@ export function SearchPage({
     });
   }, [results.data, selectedIndex, onOpenDetails, onRegisterEnterAction]);
 
+  const yearOptions: DropdownOption<number | 'all'>[] = useMemo(
+    () => [
+      {value: 'all', label: 'All Years'},
+      ...AVAILABLE_YEARS.map((y) => ({value: y, label: String(y)})),
+    ],
+    []
+  );
+
+  const statusOptions: DropdownOption<AnimeStatus | 'all'>[] = useMemo(
+    () => [
+      {value: 'all', label: 'All Status'},
+      {value: 'AIRING', label: 'Airing'},
+      {value: 'FINISHED', label: 'Finished'},
+    ],
+    []
+  );
+
   const resetFilters = () => {
     setRawQuery('');
     setDebouncedQuery('');
@@ -80,12 +91,12 @@ export function SearchPage({
 
   return (
     <div className="min-h-full pb-10">
-      {/* Sticky Command-Line Search Header */}
-      <div className="sticky top-0 z-20 bg-gb-bg0-h border-b border-gb-bg2 px-8 pt-5 pb-4 space-y-4">
+      {/* Sticky Command-Line Search Header (Aqua search page accent rule) */}
+      <div className="sticky top-0 z-20 bg-gb-bg0-h border-b border-gb-aqua/50 px-8 pt-5 pb-4 space-y-4">
         <div className="flex items-center justify-between">
-          <h1 className="text-sm font-semibold text-gb-fg0">── Search Catalog ──</h1>
+          <h1 className="text-sm font-semibold text-gb-aqua">── Search Catalog ──</h1>
           {results.data && !results.loading && (
-            <span className="text-xs text-gb-gray">
+            <span className="text-xs text-gb-fg4">
               {results.data.length} {results.data.length === 1 ? 'entry' : 'entries'}
             </span>
           )}
@@ -98,6 +109,7 @@ export function SearchPage({
             inputFocused ? 'border-gb-yellow' : 'border-gb-bg2'
           }`}
         >
+          <Icon name="search" size="nav" />
           <span className="text-gb-yellow font-bold text-sm select-none">/</span>
           <div className="relative flex-1 flex items-center min-w-0">
             <input
@@ -132,9 +144,10 @@ export function SearchPage({
                 setRawQuery('');
                 inputRef.current?.focus();
               }}
-              className="text-xs text-gb-fg4 hover:text-gb-red cursor-pointer px-1"
+              className="group flex items-center gap-1 text-xs text-gb-red hover:text-gb-fg0 cursor-pointer px-1"
             >
-              [clear]
+              <Icon name="close" size="inline" />
+              <span>clear</span>
             </button>
           )}
         </div>
@@ -143,7 +156,7 @@ export function SearchPage({
         <div className="flex flex-wrap items-center justify-between gap-3">
           {/* Genre buttons */}
           <div className="flex flex-wrap items-center gap-1.5">
-            <span className="text-[11px] text-gb-gray mr-1">genre:</span>
+            <span className="text-xs text-gb-fg4 mr-1">genre:</span>
             <button
               type="button"
               onClick={() => setGenre('all')}
@@ -171,38 +184,20 @@ export function SearchPage({
             ))}
           </div>
 
-          {/* Year & Status selectors */}
+          {/* Custom Year & Status dropdowns */}
           <div className="flex items-center gap-3">
-            <label className="flex items-center gap-1.5 text-xs text-gb-fg3">
-              <span className="text-gb-gray">year:</span>
-              <select
-                value={year}
-                onChange={(e) =>
-                  setYear(e.target.value === 'all' ? 'all' : Number(e.target.value))
-                }
-                className="bg-gb-bg1 border border-gb-bg2 text-gb-fg1 text-xs px-2 py-1 rounded-[2px] focus:border-gb-yellow focus:outline-none cursor-pointer"
-              >
-                <option value="all">All</option>
-                {AVAILABLE_YEARS.map((y) => (
-                  <option key={y} value={y}>
-                    {y}
-                  </option>
-                ))}
-              </select>
-            </label>
-
-            <label className="flex items-center gap-1.5 text-xs text-gb-fg3">
-              <span className="text-gb-gray">status:</span>
-              <select
-                value={status}
-                onChange={(e) => setStatus(e.target.value as AnimeStatus | 'all')}
-                className="bg-gb-bg1 border border-gb-bg2 text-gb-fg1 text-xs px-2 py-1 rounded-[2px] focus:border-gb-yellow focus:outline-none cursor-pointer"
-              >
-                <option value="all">All</option>
-                <option value="AIRING">Airing</option>
-                <option value="FINISHED">Finished</option>
-              </select>
-            </label>
+            <Dropdown
+              label="year:"
+              value={year}
+              options={yearOptions}
+              onChange={(val) => setYear(val)}
+            />
+            <Dropdown
+              label="status:"
+              value={status}
+              options={statusOptions}
+              onChange={(val) => setStatus(val)}
+            />
           </div>
         </div>
       </div>

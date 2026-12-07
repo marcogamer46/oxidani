@@ -1,3 +1,5 @@
+import {Icon} from './Icon';
+
 interface HelpOverlayProps {
   open: boolean;
   onClose: () => void;
@@ -42,15 +44,17 @@ export function HelpOverlay({open, onClose}: HelpOverlayProps) {
         className="w-full max-w-xl bg-gb-bg0 border border-gb-bg3 rounded-[3px] overflow-hidden"
       >
         <div className="px-4 py-3 border-b border-gb-bg2 bg-gb-bg1 flex items-center justify-between">
-          <span className="text-xs font-bold text-gb-yellow">
-            ── Oxidani Keybindings ──
+          <span className="flex items-center gap-2 text-xs font-bold text-gb-yellow">
+            <Icon name="keybinds" size="nav" />
+            <span>── Oxidani Keybindings ──</span>
           </span>
           <button
             type="button"
             onClick={onClose}
-            className="text-xs text-gb-fg3 hover:text-gb-fg0 cursor-pointer"
+            className="group flex items-center gap-1 text-xs text-gb-red hover:text-gb-fg0 cursor-pointer"
           >
-            [ Esc ]
+            <Icon name="close" size="inline" />
+            <span>Esc</span>
           </button>
         </div>
 
@@ -75,7 +79,7 @@ export function HelpOverlay({open, onClose}: HelpOverlayProps) {
           ))}
         </div>
 
-        <div className="px-4 py-2.5 border-t border-gb-bg2 bg-gb-bg0-h flex items-center justify-between text-[11px] text-gb-gray">
+        <div className="px-4 py-2.5 border-t border-gb-bg2 bg-gb-bg0-h flex items-center justify-between text-xs text-gb-gray">
           <span>vim-nav enabled across Home, Search, Details, History</span>
           <span>press ? or Esc to close</span>
         </div>

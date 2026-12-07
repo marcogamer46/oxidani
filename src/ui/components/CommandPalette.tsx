@@ -1,4 +1,5 @@
 import {useEffect, useMemo, useRef, useState} from 'react';
+import {Icon} from './Icon';
 
 export interface PaletteCommand {
   cmd: string;
@@ -108,9 +109,12 @@ export function CommandPalette({
         onClick={(e) => e.stopPropagation()}
         className="w-full max-w-lg bg-gb-bg0 border border-gb-yellow rounded-[3px] overflow-hidden"
       >
-        <div className="px-3.5 py-2 border-b border-gb-bg2 flex items-center justify-between text-[11px] text-gb-gray">
-          <span>── command palette ──</span>
-          <span>Tab:complete · Enter:run · Esc:close</span>
+        <div className="px-3.5 py-2 border-b border-gb-bg2 flex items-center justify-between text-xs text-gb-aqua">
+          <span className="flex items-center gap-1.5">
+            <Icon name="command" size="inline" />
+            <span>── command palette ──</span>
+          </span>
+          <span className="text-gb-fg4">Tab:complete · Enter:run · Esc:close</span>
         </div>
 
         <div className="flex items-center gap-2 px-3.5 py-3 border-b border-gb-bg2 bg-gb-bg0-h">

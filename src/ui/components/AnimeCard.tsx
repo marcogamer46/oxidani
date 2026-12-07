@@ -1,6 +1,7 @@
 import {useState} from 'react';
 import {AnimeSummary} from '../types';
 import {getGenreAccentClass, padEpisode, renderBlockProgress} from '../utils/terminal';
+import {Icon} from './Icon';
 
 interface AnimeCardProps {
   anime: AnimeSummary;
@@ -44,16 +45,27 @@ export function AnimeCard({
         ) : (
           <div className="w-full h-full flex flex-col items-center justify-center p-3 text-center bg-gb-bg0">
             <span className="text-xs font-bold text-gb-yellow">{anime.studio}</span>
-            <span className="text-[11px] text-gb-fg3 mt-1 line-clamp-3">{anime.title}</span>
+            <span className="text-xs text-gb-fg3 mt-1 line-clamp-3">{anime.title}</span>
           </div>
         )}
         <div
           aria-hidden="true"
           className="absolute inset-0 pointer-events-none gruvbox-tint-overlay"
         />
-        {/* Corner telemetry strip (unboxed text) */}
-        <div className="absolute bottom-0 inset-x-0 bg-gb-bg0-h/90 px-2 py-1 flex items-center justify-between text-[11px] border-t border-gb-bg2">
-          <span className="text-gb-orange font-semibold">★ {anime.score.toFixed(1)}</span>
+
+        {/* Airing / New badge in green */}
+        {anime.status === 'AIRING' && (
+          <div className="absolute top-1.5 left-1.5 px-1.5 py-0.5 bg-gb-bg0-h/95 border border-gb-green text-gb-green text-xs font-semibold rounded-[2px]">
+            AIRING
+          </div>
+        )}
+
+        {/* Corner telemetry strip (12px minimum) */}
+        <div className="absolute bottom-0 inset-x-0 bg-gb-bg0-h/95 px-2 py-1 flex items-center justify-between text-xs border-t border-gb-bg2">
+          <span className="flex items-center gap-1 text-gb-orange font-semibold">
+            <Icon name="star" size="inline" />
+            <span>{anime.score.toFixed(1)}</span>
+          </span>
           <span className="text-gb-fg3">
             {anime.status === 'AIRING'
               ? `ep ${anime.episodesAired}/${anime.episodesTotal}`
@@ -72,7 +84,7 @@ export function AnimeCard({
           {anime.title}
         </h3>
 
-        <div className="flex items-center gap-1.5 text-[11px] truncate">
+        <div className="flex items-center gap-1.5 text-xs truncate">
           {anime.genres.slice(0, 2).map((genre) => (
             <span key={genre} className={getGenreAccentClass(genre)}>
               [{genre}]
@@ -81,11 +93,11 @@ export function AnimeCard({
         </div>
 
         {showProgress && anime.progressEpisode !== undefined && (
-          <div className="pt-1 border-t border-dotted border-gb-bg3 flex items-center justify-between text-[11px]">
-            <span className="text-gb-aqua font-medium">
+          <div className="pt-1 border-t border-dotted border-gb-bg3 flex items-center justify-between text-xs">
+            <span className="text-gb-blue font-medium">
               ep {padEpisode(anime.progressEpisode)}
             </span>
-            <span className="text-gb-yellow tracking-tighter">
+            <span className="text-gb-green tracking-tighter">
               {renderBlockProgress(anime.progressPercent ?? 50, 5)}
             </span>
           </div>

@@ -6,6 +6,7 @@ import {
   getRandomNew,
   getTrending,
 } from '../api';
+import {Icon} from '../components/Icon';
 import {MediaRow} from '../components/MediaRow';
 import {SkeletonHero, TerminalError} from '../components/Skeletons';
 import {useAsyncData} from '../hooks/useAsyncData';
@@ -120,7 +121,7 @@ export function HomePage({
 
   return (
     <div className="pb-10">
-      {/* HERO SECTION */}
+      {/* HERO SECTION (Yellow home page accent rule) */}
       {heroLoading ? (
         <SkeletonHero />
       ) : heroError ? (
@@ -128,7 +129,7 @@ export function HomePage({
           <TerminalError message={heroError} onRetry={() => void loadHero()} />
         </div>
       ) : heroData ? (
-        <section className="relative w-full min-h-[380px] border-b border-gb-bg2 overflow-hidden bg-gb-bg0-h group">
+        <section className="relative w-full min-h-[380px] border-b border-gb-yellow/50 overflow-hidden bg-gb-bg0-h group">
           {/* Backdrop Image */}
           <img
             src={heroData.bannerUrl}
@@ -159,11 +160,21 @@ export function HomePage({
           <div className="relative z-10 max-w-4xl px-8 py-10 flex flex-col justify-end min-h-[380px] gap-4">
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs">
               <span className="text-gb-yellow font-semibold">▌ featured</span>
+              {heroData.status === 'AIRING' ? (
+                <span className="px-1.5 py-0.5 bg-gb-bg0-h/90 border border-gb-green text-gb-green font-semibold rounded-[2px]">
+                  AIRING
+                </span>
+              ) : (
+                <span className="px-1.5 py-0.5 bg-gb-bg0-h/90 border border-gb-green text-gb-green font-semibold rounded-[2px]">
+                  NEW
+                </span>
+              )}
               <span className="text-gb-bg4" aria-hidden="true">
                 │
               </span>
-              <span className="text-gb-orange font-bold">
-                ★ {heroData.score.toFixed(1)}
+              <span className="flex items-center gap-1 text-gb-orange font-bold">
+                <Icon name="star" size="inline" />
+                <span>{heroData.score.toFixed(1)}</span>
               </span>
               <span className="text-gb-bg4" aria-hidden="true">
                 │
@@ -209,14 +220,15 @@ export function HomePage({
               <button
                 type="button"
                 onClick={() => onQuickPlay(heroData.id, 1)}
-                className="px-4 py-2 text-xs font-bold bg-gb-yellow text-gb-bg0 hover:bg-gb-fg0 rounded-[2px] cursor-pointer whitespace-nowrap"
+                className="group flex items-center gap-2 px-4 py-2 text-xs font-bold bg-gb-yellow text-gb-bg0 hover:bg-gb-fg0 rounded-[2px] cursor-pointer whitespace-nowrap"
               >
-                [ Play ]
+                <Icon name="play" size="nav" inverted />
+                <span>[ Play ]</span>
               </button>
               <button
                 type="button"
                 onClick={() => onOpenDetails(heroData.id)}
-                className="px-4 py-2 text-xs font-medium bg-gb-bg0/90 border border-gb-bg3 text-gb-fg1 hover:border-gb-yellow hover:text-gb-yellow rounded-[2px] cursor-pointer whitespace-nowrap"
+                className="px-4 py-2 text-xs font-medium bg-gb-bg0/90 border border-gb-aqua/60 text-gb-aqua hover:border-gb-aqua hover:bg-gb-bg1 rounded-[2px] cursor-pointer whitespace-nowrap"
               >
                 [ Details ]
               </button>
@@ -224,9 +236,10 @@ export function HomePage({
                 type="button"
                 disabled={rerolling}
                 onClick={() => void loadHero(heroData.id)}
-                className="px-4 py-2 text-xs font-medium bg-gb-bg0/90 border border-gb-bg2 text-gb-fg3 hover:border-gb-aqua hover:text-gb-aqua rounded-[2px] cursor-pointer whitespace-nowrap disabled:opacity-50"
+                className="group flex items-center gap-2 px-4 py-2 text-xs font-medium bg-gb-bg0/90 border border-gb-bg2 text-gb-fg2 hover:border-gb-orange hover:text-gb-orange rounded-[2px] cursor-pointer whitespace-nowrap disabled:opacity-50"
               >
-                {rerolling ? '[ rolling... ]' : '[ Re-roll ]'}
+                <Icon name="reroll" size="nav" />
+                <span>{rerolling ? '[ rolling... ]' : '[ Re-roll ]'}</span>
               </button>
             </div>
           </div>

@@ -53,41 +53,41 @@
 
   * {
     scrollbar-width: thin;
-    scrollbar-color: #665c54 #282828;
+    scrollbar-color: #504945 #1d2021;
   }
 
   *::-webkit-scrollbar {
-    width: 6px;
-    height: 6px;
+    width: 8px;
+    height: 8px;
   }
 
   *::-webkit-scrollbar-track {
-    background: #282828;
+    background: #1d2021;
   }
 
   *::-webkit-scrollbar-thumb {
-    background-color: #665c54;
+    background-color: #504945;
     border-radius: 2px;
   }
 
   *::-webkit-scrollbar-thumb:hover {
-    background-color: #7c6f64;
+    background-color: #665c54;
   }
 }
 
-/* Warm Gruvbox tint for anime posters and banners */
+/* Strengthened warm Gruvbox tint for anime posters and banners */
 .gruvbox-media {
-  filter: sepia(20%) saturate(88%) contrast(96%) brightness(95%);
+  filter: sepia(0.35) saturate(0.85) contrast(0.96) brightness(0.92);
   transition: filter 180ms cubic-bezier(0.16, 1, 0.3, 1), transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .group:hover .gruvbox-media,
 .gruvbox-media-hover:hover .gruvbox-media {
-  filter: sepia(0%) saturate(102%) contrast(100%) brightness(100%);
+  filter: sepia(0) saturate(1) contrast(1) brightness(1);
 }
 
 .gruvbox-tint-overlay {
-  background-color: rgba(40, 40, 40, 0.14);
+  background-color: rgba(40, 40, 40, 0.2);
   transition: opacity 180ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 

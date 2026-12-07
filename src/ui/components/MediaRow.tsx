@@ -1,6 +1,7 @@
 import {useRef} from 'react';
 import {AnimeSummary} from '../types';
 import {AnimeCard} from './AnimeCard';
+import {Icon} from './Icon';
 import {SkeletonRow, TerminalEmpty, TerminalError} from './Skeletons';
 
 interface MediaRowProps {
@@ -39,13 +40,13 @@ export function MediaRow({
 
   return (
     <section className="space-y-3 group/row">
-      {/* Terminal Section Header */}
-      <div className="flex items-center justify-between">
+      {/* Terminal Section Header with Aqua rule */}
+      <div className="flex items-center justify-between border-b border-gb-aqua/40 pb-1.5">
         <div className="flex items-center gap-2">
           {isActiveRow && <span className="text-gb-yellow font-bold text-xs">▌</span>}
-          <h2 className="text-sm font-semibold text-gb-fg0 tracking-wide">{title}</h2>
+          <h2 className="text-sm font-semibold text-gb-aqua tracking-wide">{title}</h2>
           {items && !loading && (
-            <span className="text-xs text-gb-gray">({items.length})</span>
+            <span className="text-xs text-gb-fg4">({items.length})</span>
           )}
         </div>
         <div className="flex items-center gap-1.5 opacity-0 group-hover/row:opacity-100 transition-opacity">
@@ -53,17 +54,17 @@ export function MediaRow({
             type="button"
             onClick={() => scrollByAmount(-1)}
             aria-label={`Scroll ${title} left`}
-            className="px-2 py-1 text-xs bg-gb-bg0 border border-gb-bg2 text-gb-fg2 hover:border-gb-yellow hover:text-gb-yellow rounded-[2px] cursor-pointer"
+            className="group px-2 py-1 text-xs bg-gb-bg0 border border-gb-bg2 hover:border-gb-aqua rounded-[2px] cursor-pointer flex items-center"
           >
-            ◀
+            <Icon name="prev" size="inline" />
           </button>
           <button
             type="button"
             onClick={() => scrollByAmount(1)}
             aria-label={`Scroll ${title} right`}
-            className="px-2 py-1 text-xs bg-gb-bg0 border border-gb-bg2 text-gb-fg2 hover:border-gb-yellow hover:text-gb-yellow rounded-[2px] cursor-pointer"
+            className="group px-2 py-1 text-xs bg-gb-bg0 border border-gb-bg2 hover:border-gb-aqua rounded-[2px] cursor-pointer flex items-center"
           >
-            ▶
+            <Icon name="next" size="inline" />
           </button>
         </div>
       </div>

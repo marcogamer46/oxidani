@@ -1,3 +1,5 @@
+import {Icon} from './Icon';
+
 interface SkeletonCardRowProps {
   count?: number;
 }
@@ -71,7 +73,10 @@ export function TerminalError({
   return (
     <div className="bg-gb-bg0 border border-gb-red-faded rounded-[3px] p-5 flex items-center justify-between gap-4">
       <div className="space-y-1">
-        <div className="text-xs font-bold text-gb-red">[ error ]</div>
+        <div className="flex items-center gap-2 text-xs font-bold text-gb-red">
+          <Icon name="error" size="inline" />
+          <span>[ error ]</span>
+        </div>
         <p className="text-xs text-gb-fg2">{message}</p>
       </div>
       {onRetry && (
